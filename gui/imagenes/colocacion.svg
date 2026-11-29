@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="560" height="500" viewBox="0 0 560 500" font-family="Arial, sans-serif">
+<rect width="560" height="500" rx="14" fill="#FFFFFF"/>
+<text x="150" y="34" text-anchor="middle" font-size="18" font-weight="bold" fill="#1B1F23">Vista posterior</text>
+<text x="430" y="34" text-anchor="middle" font-size="18" font-weight="bold" fill="#1B1F23">Vista lateral</text>
+<g stroke="#AFC6D8" stroke-linecap="round" fill="none">
+ <circle cx="150" cy="86" r="30" fill="#AFC6D8" stroke="none"/>
+ <path d="M150 140 V265" stroke-width="82"/>
+ <path d="M104 142 L72 260 M196 142 L228 260" stroke-width="24"/>
+ <path d="M130 285 L120 455 M170 285 L180 455" stroke-width="34"/>
+ <circle cx="425" cy="86" r="30" fill="#AFC6D8" stroke="none"/>
+ <path d="M425 140 V265" stroke-width="54"/>
+ <path d="M425 148 L440 262" stroke-width="22"/>
+ <path d="M425 285 V455 H455" stroke-width="32"/>
+</g>
+<path d="M150 125 V270" stroke="#FFFFFF" stroke-width="3" stroke-dasharray="3 7"/>
+<rect x="105" y="236" width="90" height="12" fill="#1B1F23"/>
+<rect x="132" y="224" width="36" height="36" rx="6" fill="#2E9E6B" stroke="#FFFFFF" stroke-width="3"/>
+<rect x="397" y="236" width="56" height="12" fill="#1B1F23"/>
+<rect x="383" y="224" width="18" height="36" rx="4" fill="#2E9E6B" stroke="#FFFFFF" stroke-width="3"/>
+<g stroke="#1565A8" stroke-width="2.5" fill="none">
+ <path d="M170 242 L252 300"/><path d="M382 244 L318 300"/>
+</g>
+<rect x="212" y="300" width="146" height="52" rx="8" fill="#E3F0FA" stroke="#1565A8"/>
+<text x="285" y="322" text-anchor="middle" font-size="15" font-weight="bold" fill="#1565A8">Sensor</text>
+<text x="285" y="342" text-anchor="middle" font-size="14" fill="#1565A8">zona lumbar L3–L5</text>
+<text x="280" y="486" text-anchor="middle" font-size="14" fill="#55636E">Esquema ilustrativo, sin escala</text>
+</svg>

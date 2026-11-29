@@ -1,0 +1,945 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ui version="4.0">
+ <class>MainWindow</class>
+ <widget class="QMainWindow" name="MainWindow">
+  <property name="geometry">
+   <rect>
+    <x>0</x>
+    <y>0</y>
+    <width>1200</width>
+    <height>800</height>
+   </rect>
+  </property>
+  <property name="windowTitle">
+   <string>HAR IMU · Examen Parcial II</string>
+  </property>
+  <property name="styleSheet">
+   <string>QMainWindow, QWidget { background: #F5F7F8; color: #1B1F23; font-size: 10pt; }
+QLabel, QCheckBox { background: transparent; }
+#lblTitulo { font-size: 17pt; font-weight: bold; color: #111111; }
+#lblSubtitulo { color: #55636E; }
+#lblModelo, #lblEstadoSensor, #lblFrecuencia { font-weight: bold; }
+QGroupBox { background: #FFFFFF; border: 1px solid #D5DDE2; border-radius: 8px; margin-top: 14px; padding: 8px; font-weight: bold; }
+QGroupBox::title { subcontrol-origin: margin; left: 10px; padding: 0 4px; }
+QGroupBox QWidget { background: #FFFFFF; }
+QPushButton { background: #FFFFFF; border: 1px solid #1565A8; color: #1565A8; border-radius: 6px; padding: 6px 14px; font-weight: bold; }
+QPushButton:hover { background: #E3F0FA; }
+QPushButton:disabled { background: #ECEFF1; border-color: #CFD6DB; color: #8A959D; }
+#btnProcesar, #btnConectar, #btnProcesarB { background: #1565A8; color: #FFFFFF; }
+#btnIniciarB, #btnIniciarC { background: #2E7D5B; border-color: #2E7D5B; color: #FFFFFF; }
+#btnDetenerB, #btnDetenerC { background: #1B1F23; border-color: #1B1F23; color: #FFFFFF; }
+#btnProcesar:disabled, #btnConectar:disabled, #btnProcesarB:disabled, #btnIniciarB:disabled, #btnIniciarC:disabled, #btnDetenerB:disabled, #btnDetenerC:disabled { background: #ECEFF1; border-color: #CFD6DB; color: #8A959D; }
+QTabWidget::pane { border: 1px solid #D5DDE2; background: #F5F7F8; }
+QTabBar::tab { background: #E4E9EC; padding: 8px 18px; margin-right: 2px; border-top-left-radius: 6px; border-top-right-radius: 6px; }
+QTabBar::tab:selected { background: #1565A8; color: #FFFFFF; }
+QComboBox { background: #FFFFFF; border: 1px solid #B9C4CB; border-radius: 5px; padding: 4px 8px; min-width: 150px; }
+QTableWidget { background: #FFFFFF; alternate-background-color: #F0F5F8; gridline-color: #DDE3E7; selection-background-color: #CFE5F5; selection-color: #111111; }
+QHeaderView::section { background: #E3F0FA; border: none; border-right: 1px solid #D5DDE2; padding: 5px; font-weight: bold; }
+#lblClaseActual { font-size: 26pt; font-weight: bold; color: #1F6B4A; background: #E8F5EE; border-radius: 10px; padding: 24px; }
+QProgressBar { border: 1px solid #B9C4CB; border-radius: 6px; text-align: center; min-height: 24px; background: #FFFFFF; }
+QProgressBar::chunk { background: #8FCFAE; border-radius: 5px; }</string>
+  </property>
+  <widget class="QWidget" name="centralwidget">
+   <layout class="QVBoxLayout" name="raiz" stretch="0,0,1">
+    <item>
+     <layout class="QHBoxLayout" name="encabezado">
+      <item>
+       <layout class="QVBoxLayout" name="titulos">
+        <item>
+         <widget class="QLabel" name="lblTitulo">
+          <property name="text">
+           <string>Reconocimiento de actividades de la vida diaria</string>
+          </property>
+         </widget>
+        </item>
+        <item>
+         <widget class="QLabel" name="lblSubtitulo">
+          <property name="text">
+           <string>Sensor inercial WT9011DCL · caminar · brincar · subir escaleras</string>
+          </property>
+         </widget>
+        </item>
+       </layout>
+      </item>
+      <item>
+       <spacer name="spHead">
+        <property name="orientation">
+         <enum>Qt::Horizontal</enum>
+        </property>
+        <property name="sizeHint" stdset="0">
+         <size>
+          <width>20</width>
+          <height>10</height>
+         </size>
+        </property>
+       </spacer>
+      </item>
+      <item>
+       <widget class="QLabel" name="lblModelo">
+        <property name="text">
+         <string>Modelo: no cargado</string>
+        </property>
+       </widget>
+      </item>
+      <item>
+       <widget class="QPushButton" name="btnCargarModelo">
+        <property name="text">
+         <string>Cargar modelo…</string>
+        </property>
+       </widget>
+      </item>
+     </layout>
+    </item>
+    <item>
+     <widget class="QGroupBox" name="grpSensor">
+      <property name="title">
+       <string>Sensor Bluetooth (modos B y C)</string>
+      </property>
+      <layout class="QHBoxLayout" name="layoutSensor" stretch="0,1,0,0,0,0">
+       <item>
+        <widget class="QPushButton" name="btnEscanear">
+         <property name="text">
+          <string>Buscar sensores</string>
+         </property>
+        </widget>
+       </item>
+       <item>
+        <widget class="QComboBox" name="cmbDispositivos">
+         <property name="editable">
+          <bool>true</bool>
+         </property>
+        </widget>
+       </item>
+       <item>
+        <widget class="QPushButton" name="btnConectar">
+         <property name="text">
+          <string>Conectar</string>
+         </property>
+        </widget>
+       </item>
+       <item>
+        <widget class="QPushButton" name="btnDesconectar">
+         <property name="text">
+          <string>Desconectar</string>
+         </property>
+         <property name="enabled">
+          <bool>false</bool>
+         </property>
+        </widget>
+       </item>
+       <item>
+        <widget class="QLabel" name="lblEstadoSensor">
+         <property name="text">
+          <string>● Desconectado</string>
+         </property>
+        </widget>
+       </item>
+       <item>
+        <widget class="QLabel" name="lblFrecuencia">
+         <property name="text">
+          <string>— Hz</string>
+         </property>
+        </widget>
+       </item>
+      </layout>
+     </widget>
+    </item>
+    <item>
+     <widget class="QTabWidget" name="tabsModos">
+      <property name="currentIndex">
+       <number>0</number>
+      </property>
+      <widget class="QWidget" name="tabModoA">
+       <attribute name="title">
+        <string>Modo A · Archivo</string>
+       </attribute>
+       <layout class="QVBoxLayout" name="lA" stretch="0,0,0,1">
+        <item>
+         <widget class="QGroupBox" name="grpArchivo">
+          <property name="title">
+           <string>1. Archivo de datos crudos (.csv / .mat)</string>
+          </property>
+          <layout class="QHBoxLayout" name="lArchivo" stretch="0,1">
+           <item>
+            <widget class="QPushButton" name="btnAbrirArchivo">
+             <property name="text">
+              <string>Abrir archivo…</string>
+             </property>
+            </widget>
+           </item>
+           <item>
+            <widget class="QLabel" name="lblArchivo">
+             <property name="text">
+              <string>Ningún archivo cargado</string>
+             </property>
+            </widget>
+           </item>
+          </layout>
+         </widget>
+        </item>
+        <item>
+         <widget class="QGroupBox" name="grpProceso">
+          <property name="title">
+           <string>2. Pipeline: preprocesado → ventanas → 48 características → selección → clasificación</string>
+          </property>
+          <layout class="QHBoxLayout" name="lProc">
+           <item>
+            <widget class="QLabel" name="lblEtqA">
+             <property name="text">
+              <string>Etiqueta real:</string>
+             </property>
+            </widget>
+           </item>
+           <item>
+            <widget class="QComboBox" name="cmbEtiquetaA">
+             <item>
+              <property name="text">
+               <string>Usar columna del archivo</string>
+              </property>
+             </item>
+             <item>
+              <property name="text">
+               <string>caminar</string>
+              </property>
+             </item>
+             <item>
+              <property name="text">
+               <string>brincar</string>
+              </property>
+             </item>
+             <item>
+              <property name="text">
+               <string>subir_escaleras</string>
+              </property>
+             </item>
+            </widget>
+           </item>
+           <item>
+            <widget class="QCheckBox" name="chkDescartar">
+             <property name="text">
+              <string>Descartar el primer segundo</string>
+             </property>
+             <property name="checked">
+              <bool>true</bool>
+             </property>
+            </widget>
+           </item>
+           <item>
+            <spacer name="spProc">
+             <property name="orientation">
+              <enum>Qt::Horizontal</enum>
+             </property>
+             <property name="sizeHint" stdset="0">
+              <size>
+               <width>20</width>
+               <height>10</height>
+              </size>
+             </property>
+            </spacer>
+           </item>
+           <item>
+            <widget class="QPushButton" name="btnProcesar">
+             <property name="text">
+              <string>Procesar</string>
+             </property>
+             <property name="enabled">
+              <bool>false</bool>
+             </property>
+            </widget>
+           </item>
+           <item>
+            <widget class="QPushButton" name="btnExportar">
+             <property name="text">
+              <string>Exportar resultados…</string>
+             </property>
+             <property name="enabled">
+              <bool>false</bool>
+             </property>
+            </widget>
+           </item>
+          </layout>
+         </widget>
+        </item>
+        <item>
+         <widget class="QLabel" name="lblResumen">
+          <property name="text">
+           <string>Sin resultados todavía.</string>
+          </property>
+          <property name="wordWrap">
+           <bool>true</bool>
+          </property>
+         </widget>
+        </item>
+        <item>
+         <widget class="QTabWidget" name="tabsResultados">
+          <property name="currentIndex">
+           <number>0</number>
+          </property>
+          <widget class="QWidget" name="tabSenal">
+           <attribute name="title">
+            <string>Señal</string>
+           </attribute>
+           <layout class="QVBoxLayout" name="lSenal" stretch="0,1,1">
+            <item>
+             <layout class="QHBoxLayout" name="ejesA">
+              <item>
+               <widget class="QLabel" name="lblEjesA">
+                <property name="text">
+                 <string>Ejes visibles:</string>
+                </property>
+               </widget>
+              </item>
+              <item>
+               <widget class="QCheckBox" name="chkXA">
+                <property name="text">
+                 <string>X (azul)</string>
+                </property>
+                <property name="checked">
+                 <bool>true</bool>
+                </property>
+               </widget>
+              </item>
+              <item>
+               <widget class="QCheckBox" name="chkYA">
+                <property name="text">
+                 <string>Y (verde)</string>
+                </property>
+                <property name="checked">
+                 <bool>true</bool>
+                </property>
+               </widget>
+              </item>
+              <item>
+               <widget class="QCheckBox" name="chkZA">
+                <property name="text">
+                 <string>Z (negro)</string>
+                </property>
+                <property name="checked">
+                 <bool>true</bool>
+                </property>
+               </widget>
+              </item>
+              <item>
+               <spacer name="spEjesA">
+                <property name="orientation">
+                 <enum>Qt::Horizontal</enum>
+                </property>
+                <property name="sizeHint" stdset="0">
+                 <size>
+                  <width>20</width>
+                  <height>10</height>
+                 </size>
+                </property>
+               </spacer>
+              </item>
+             </layout>
+            </item>
+            <item>
+             <widget class="QWidget" name="plotAccA">
+              <property name="minimumSize">
+               <size>
+                <width>0</width>
+                <height>150</height>
+               </size>
+              </property>
+              <layout class="QVBoxLayout" name="layout_plotAccA">
+               <property name="leftMargin">
+                <number>0</number>
+               </property>
+               <property name="topMargin">
+                <number>0</number>
+               </property>
+               <property name="rightMargin">
+                <number>0</number>
+               </property>
+               <property name="bottomMargin">
+                <number>0</number>
+               </property>
+              </layout>
+             </widget>
+            </item>
+            <item>
+             <widget class="QWidget" name="plotGyroA">
+              <property name="minimumSize">
+               <size>
+                <width>0</width>
+                <height>150</height>
+               </size>
+              </property>
+              <layout class="QVBoxLayout" name="layout_plotGyroA">
+               <property name="leftMargin">
+                <number>0</number>
+               </property>
+               <property name="topMargin">
+                <number>0</number>
+               </property>
+               <property name="rightMargin">
+                <number>0</number>
+               </property>
+               <property name="bottomMargin">
+                <number>0</number>
+               </property>
+              </layout>
+             </widget>
+            </item>
+           </layout>
+          </widget>
+          <widget class="QWidget" name="tabCaract">
+           <attribute name="title">
+            <string>Tabla de características</string>
+           </attribute>
+           <layout class="QVBoxLayout" name="lCaract">
+            <item>
+             <widget class="QCheckBox" name="chkSoloSeleccionadas">
+              <property name="text">
+               <string>Mostrar solo las características seleccionadas por el modelo</string>
+              </property>
+              <property name="checked">
+               <bool>false</bool>
+              </property>
+             </widget>
+            </item>
+            <item>
+             <widget class="QTableWidget" name="tblCaracteristicas">
+              <property name="editTriggers">
+               <set>QAbstractItemView::NoEditTriggers</set>
+              </property>
+              <property name="alternatingRowColors">
+               <bool>true</bool>
+              </property>
+              <property name="selectionBehavior">
+               <enum>QAbstractItemView::SelectRows</enum>
+              </property>
+             </widget>
+            </item>
+           </layout>
+          </widget>
+          <widget class="QWidget" name="tabPred">
+           <attribute name="title">
+            <string>Etiquetas predichas</string>
+           </attribute>
+           <layout class="QVBoxLayout" name="lPred">
+            <item>
+             <widget class="QTableWidget" name="tblPredicciones">
+              <property name="editTriggers">
+               <set>QAbstractItemView::NoEditTriggers</set>
+              </property>
+              <property name="alternatingRowColors">
+               <bool>true</bool>
+              </property>
+              <property name="selectionBehavior">
+               <enum>QAbstractItemView::SelectRows</enum>
+              </property>
+             </widget>
+            </item>
+           </layout>
+          </widget>
+          <widget class="QWidget" name="tabMetricas">
+           <attribute name="title">
+            <string>Métricas</string>
+           </attribute>
+           <layout class="QVBoxLayout" name="lMet">
+            <item>
+             <widget class="QLabel" name="lblMetricas">
+              <property name="text">
+               <string>Procesa una señal con etiquetas reales para ver las métricas.</string>
+              </property>
+              <property name="wordWrap">
+               <bool>true</bool>
+              </property>
+             </widget>
+            </item>
+            <item>
+             <widget class="QLabel" name="lblPorClase">
+              <property name="text">
+               <string>Métricas por clase</string>
+              </property>
+             </widget>
+            </item>
+            <item>
+             <widget class="QTableWidget" name="tblPorClase">
+              <property name="editTriggers">
+               <set>QAbstractItemView::NoEditTriggers</set>
+              </property>
+              <property name="alternatingRowColors">
+               <bool>true</bool>
+              </property>
+              <property name="selectionBehavior">
+               <enum>QAbstractItemView::SelectRows</enum>
+              </property>
+             </widget>
+            </item>
+            <item>
+             <widget class="QLabel" name="lblConfusion">
+              <property name="text">
+               <string>Matriz de confusión (filas: real · columnas: predicha)</string>
+              </property>
+             </widget>
+            </item>
+            <item>
+             <widget class="QTableWidget" name="tblConfusion">
+              <property name="editTriggers">
+               <set>QAbstractItemView::NoEditTriggers</set>
+              </property>
+              <property name="alternatingRowColors">
+               <bool>true</bool>
+              </property>
+              <property name="selectionBehavior">
+               <enum>QAbstractItemView::SelectRows</enum>
+              </property>
+             </widget>
+            </item>
+           </layout>
+          </widget>
+         </widget>
+        </item>
+       </layout>
+      </widget>
+      <widget class="QWidget" name="tabModoB">
+       <attribute name="title">
+        <string>Modo B · Adquisición en vivo</string>
+       </attribute>
+       <layout class="QVBoxLayout" name="lB" stretch="0,0,0,1,1">
+        <item>
+         <widget class="QGroupBox" name="grpAdq">
+          <property name="title">
+           <string>Adquisición</string>
+          </property>
+          <layout class="QHBoxLayout" name="lAdq">
+           <item>
+            <widget class="QLabel" name="lblEtqB">
+             <property name="text">
+              <string>Actividad que se graba:</string>
+             </property>
+            </widget>
+           </item>
+           <item>
+            <widget class="QComboBox" name="cmbEtiquetaB">
+             <item>
+              <property name="text">
+               <string>Sin etiqueta</string>
+              </property>
+             </item>
+             <item>
+              <property name="text">
+               <string>caminar</string>
+              </property>
+             </item>
+             <item>
+              <property name="text">
+               <string>brincar</string>
+              </property>
+             </item>
+             <item>
+              <property name="text">
+               <string>subir_escaleras</string>
+              </property>
+             </item>
+            </widget>
+           </item>
+           <item>
+            <widget class="QPushButton" name="btnIniciarB">
+             <property name="text">
+              <string>Iniciar adquisición</string>
+             </property>
+             <property name="enabled">
+              <bool>false</bool>
+             </property>
+            </widget>
+           </item>
+           <item>
+            <widget class="QPushButton" name="btnDetenerB">
+             <property name="text">
+              <string>Detener</string>
+             </property>
+             <property name="enabled">
+              <bool>false</bool>
+             </property>
+            </widget>
+           </item>
+           <item>
+            <spacer name="spAdq">
+             <property name="orientation">
+              <enum>Qt::Horizontal</enum>
+             </property>
+             <property name="sizeHint" stdset="0">
+              <size>
+               <width>20</width>
+               <height>10</height>
+              </size>
+             </property>
+            </spacer>
+           </item>
+           <item>
+            <widget class="QPushButton" name="btnGuardarB">
+             <property name="text">
+              <string>Guardar como…</string>
+             </property>
+             <property name="enabled">
+              <bool>false</bool>
+             </property>
+            </widget>
+           </item>
+           <item>
+            <widget class="QPushButton" name="btnProcesarB">
+             <property name="text">
+              <string>Procesar bloque</string>
+             </property>
+             <property name="enabled">
+              <bool>false</bool>
+             </property>
+            </widget>
+           </item>
+          </layout>
+         </widget>
+        </item>
+        <item>
+         <widget class="QLabel" name="lblEstadoB">
+          <property name="text">
+           <string>Conecta el sensor para comenzar.</string>
+          </property>
+          <property name="wordWrap">
+           <bool>true</bool>
+          </property>
+         </widget>
+        </item>
+        <item>
+         <layout class="QHBoxLayout" name="ejesB">
+          <item>
+           <widget class="QLabel" name="lblEjesB">
+            <property name="text">
+             <string>Ejes visibles:</string>
+            </property>
+           </widget>
+          </item>
+          <item>
+           <widget class="QCheckBox" name="chkXB">
+            <property name="text">
+             <string>X (azul)</string>
+            </property>
+            <property name="checked">
+             <bool>true</bool>
+            </property>
+           </widget>
+          </item>
+          <item>
+           <widget class="QCheckBox" name="chkYB">
+            <property name="text">
+             <string>Y (verde)</string>
+            </property>
+            <property name="checked">
+             <bool>true</bool>
+            </property>
+           </widget>
+          </item>
+          <item>
+           <widget class="QCheckBox" name="chkZB">
+            <property name="text">
+             <string>Z (negro)</string>
+            </property>
+            <property name="checked">
+             <bool>true</bool>
+            </property>
+           </widget>
+          </item>
+          <item>
+           <spacer name="spEjesB">
+            <property name="orientation">
+             <enum>Qt::Horizontal</enum>
+            </property>
+            <property name="sizeHint" stdset="0">
+             <size>
+              <width>20</width>
+              <height>10</height>
+             </size>
+            </property>
+           </spacer>
+          </item>
+         </layout>
+        </item>
+        <item>
+         <widget class="QWidget" name="plotAccB">
+          <property name="minimumSize">
+           <size>
+            <width>0</width>
+            <height>150</height>
+           </size>
+          </property>
+          <layout class="QVBoxLayout" name="layout_plotAccB">
+           <property name="leftMargin">
+            <number>0</number>
+           </property>
+           <property name="topMargin">
+            <number>0</number>
+           </property>
+           <property name="rightMargin">
+            <number>0</number>
+           </property>
+           <property name="bottomMargin">
+            <number>0</number>
+           </property>
+          </layout>
+         </widget>
+        </item>
+        <item>
+         <widget class="QWidget" name="plotGyroB">
+          <property name="minimumSize">
+           <size>
+            <width>0</width>
+            <height>150</height>
+           </size>
+          </property>
+          <layout class="QVBoxLayout" name="layout_plotGyroB">
+           <property name="leftMargin">
+            <number>0</number>
+           </property>
+           <property name="topMargin">
+            <number>0</number>
+           </property>
+           <property name="rightMargin">
+            <number>0</number>
+           </property>
+           <property name="bottomMargin">
+            <number>0</number>
+           </property>
+          </layout>
+         </widget>
+        </item>
+       </layout>
+      </widget>
+      <widget class="QWidget" name="tabModoC">
+       <attribute name="title">
+        <string>Modo C · Tiempo real</string>
+       </attribute>
+       <layout class="QVBoxLayout" name="lC" stretch="0,1">
+        <item>
+         <widget class="QGroupBox" name="grpRT">
+          <property name="title">
+           <string>Tiempo real (ventana de 2 s, 50 % de solape)</string>
+          </property>
+          <layout class="QHBoxLayout" name="lRT">
+           <item>
+            <widget class="QPushButton" name="btnIniciarC">
+             <property name="text">
+              <string>Iniciar clasificación</string>
+             </property>
+             <property name="enabled">
+              <bool>false</bool>
+             </property>
+            </widget>
+           </item>
+           <item>
+            <widget class="QPushButton" name="btnDetenerC">
+             <property name="text">
+              <string>Detener</string>
+             </property>
+             <property name="enabled">
+              <bool>false</bool>
+             </property>
+            </widget>
+           </item>
+           <item>
+            <widget class="QLabel" name="lblEstadoC">
+             <property name="text">
+              <string>Requiere modelo cargado y sensor conectado.</string>
+             </property>
+            </widget>
+           </item>
+           <item>
+            <spacer name="spRT">
+             <property name="orientation">
+              <enum>Qt::Horizontal</enum>
+             </property>
+             <property name="sizeHint" stdset="0">
+              <size>
+               <width>20</width>
+               <height>10</height>
+              </size>
+             </property>
+            </spacer>
+           </item>
+          </layout>
+         </widget>
+        </item>
+        <item>
+         <layout class="QHBoxLayout" name="lCuerpoC" stretch="2,1">
+          <item>
+           <widget class="QWidget" name="panelSenalesC">
+            <layout class="QVBoxLayout" name="lSenC" stretch="0,1,1">
+             <item>
+              <layout class="QHBoxLayout" name="ejesC">
+               <item>
+                <widget class="QLabel" name="lblEjesC">
+                 <property name="text">
+                  <string>Ejes visibles:</string>
+                 </property>
+                </widget>
+               </item>
+               <item>
+                <widget class="QCheckBox" name="chkXC">
+                 <property name="text">
+                  <string>X (azul)</string>
+                 </property>
+                 <property name="checked">
+                  <bool>true</bool>
+                 </property>
+                </widget>
+               </item>
+               <item>
+                <widget class="QCheckBox" name="chkYC">
+                 <property name="text">
+                  <string>Y (verde)</string>
+                 </property>
+                 <property name="checked">
+                  <bool>true</bool>
+                 </property>
+                </widget>
+               </item>
+               <item>
+                <widget class="QCheckBox" name="chkZC">
+                 <property name="text">
+                  <string>Z (negro)</string>
+                 </property>
+                 <property name="checked">
+                  <bool>true</bool>
+                 </property>
+                </widget>
+               </item>
+               <item>
+                <spacer name="spEjesC">
+                 <property name="orientation">
+                  <enum>Qt::Horizontal</enum>
+                 </property>
+                 <property name="sizeHint" stdset="0">
+                  <size>
+                   <width>20</width>
+                   <height>10</height>
+                  </size>
+                 </property>
+                </spacer>
+               </item>
+              </layout>
+             </item>
+             <item>
+              <widget class="QWidget" name="plotAccC">
+               <property name="minimumSize">
+                <size>
+                 <width>0</width>
+                 <height>150</height>
+                </size>
+               </property>
+               <layout class="QVBoxLayout" name="layout_plotAccC">
+                <property name="leftMargin">
+                 <number>0</number>
+                </property>
+                <property name="topMargin">
+                 <number>0</number>
+                </property>
+                <property name="rightMargin">
+                 <number>0</number>
+                </property>
+                <property name="bottomMargin">
+                 <number>0</number>
+                </property>
+               </layout>
+              </widget>
+             </item>
+             <item>
+              <widget class="QWidget" name="plotGyroC">
+               <property name="minimumSize">
+                <size>
+                 <width>0</width>
+                 <height>150</height>
+                </size>
+               </property>
+               <layout class="QVBoxLayout" name="layout_plotGyroC">
+                <property name="leftMargin">
+                 <number>0</number>
+                </property>
+                <property name="topMargin">
+                 <number>0</number>
+                </property>
+                <property name="rightMargin">
+                 <number>0</number>
+                </property>
+                <property name="bottomMargin">
+                 <number>0</number>
+                </property>
+               </layout>
+              </widget>
+             </item>
+            </layout>
+           </widget>
+          </item>
+          <item>
+           <widget class="QGroupBox" name="grpPrediccion">
+            <property name="title">
+             <string>Predicción actual</string>
+            </property>
+            <layout class="QVBoxLayout" name="lPredC" stretch="0,0,0,0,1">
+             <item>
+              <widget class="QLabel" name="lblClaseActual">
+               <property name="text">
+                <string>—</string>
+               </property>
+               <property name="alignment">
+                <set>Qt::AlignCenter</set>
+               </property>
+               <property name="wordWrap">
+                <bool>true</bool>
+               </property>
+              </widget>
+             </item>
+             <item>
+              <widget class="QLabel" name="lblConfianzaTxt">
+               <property name="text">
+                <string>Nivel de confianza</string>
+               </property>
+              </widget>
+             </item>
+             <item>
+              <widget class="QProgressBar" name="barConfianza">
+               <property name="value">
+                <number>0</number>
+               </property>
+               <property name="format">
+                <string>%p %</string>
+               </property>
+              </widget>
+             </item>
+             <item>
+              <widget class="QLabel" name="lblHist">
+               <property name="text">
+                <string>Historial</string>
+               </property>
+              </widget>
+             </item>
+             <item>
+              <widget class="QTableWidget" name="tblHistorial">
+               <property name="editTriggers">
+                <set>QAbstractItemView::NoEditTriggers</set>
+               </property>
+               <property name="alternatingRowColors">
+                <bool>true</bool>
+               </property>
+               <property name="selectionBehavior">
+                <enum>QAbstractItemView::SelectRows</enum>
+               </property>
+              </widget>
+             </item>
+            </layout>
+           </widget>
+          </item>
+         </layout>
+        </item>
+       </layout>
+      </widget>
+     </widget>
+    </item>
+   </layout>
+  </widget>
+  <widget class="QStatusBar" name="statusbar"/>
+ </widget>
+ <resources/>
+ <connections/>
+</ui>

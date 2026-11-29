@@ -1,0 +1,69 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ui version="4.0">
+ <class>caracteristicas</class>
+ <widget class="QMainWindow" name="caracteristicas">
+  <property name="geometry">
+   <rect>
+    <x>0</x>
+    <y>0</y>
+    <width>1000</width>
+    <height>600</height>
+   </rect>
+  </property>
+  <property name="windowTitle">
+   <string>Tabla de características</string>
+  </property>
+  <property name="styleSheet">
+   <string>QMainWindow, QWidget { background: #F5F7F8; color: #1B1F23; font-size: 10pt; }
+QLabel, QCheckBox { background: transparent; }
+#lblTitulo { font-size: 17pt; font-weight: bold; color: #111111; }
+#lblSubtitulo { color: #55636E; }
+#lblModelo, #lblEstadoSensor, #lblFrecuencia { font-weight: bold; }
+QGroupBox { background: #FFFFFF; border: 1px solid #D5DDE2; border-radius: 8px; margin-top: 14px; padding: 8px; font-weight: bold; }
+QGroupBox::title { subcontrol-origin: margin; left: 10px; padding: 0 4px; }
+QGroupBox QWidget { background: #FFFFFF; }
+QPushButton { background: #FFFFFF; border: 1px solid #1565A8; color: #1565A8; border-radius: 6px; padding: 6px 14px; font-weight: bold; }
+QPushButton:hover { background: #E3F0FA; }
+QPushButton:disabled { background: #ECEFF1; border-color: #CFD6DB; color: #8A959D; }
+#btnProcesar, #btnConectar, #btnProcesarB { background: #1565A8; color: #FFFFFF; }
+#btnIniciarB, #btnIniciarC { background: #2E7D5B; border-color: #2E7D5B; color: #FFFFFF; }
+#btnDetenerB, #btnDetenerC { background: #1B1F23; border-color: #1B1F23; color: #FFFFFF; }
+#btnProcesar:disabled, #btnConectar:disabled, #btnProcesarB:disabled, #btnIniciarB:disabled, #btnIniciarC:disabled, #btnDetenerB:disabled, #btnDetenerC:disabled { background: #ECEFF1; border-color: #CFD6DB; color: #8A959D; }
+QTableWidget { background: #FFFFFF; alternate-background-color: #F0F5F8; gridline-color: #DDE3E7; selection-background-color: #CFE5F5; selection-color: #111111; }
+QHeaderView::section { background: #E3F0FA; border: none; border-right: 1px solid #D5DDE2; padding: 5px; font-weight: bold; }
+#lblClaseActual { font-size: 26pt; font-weight: bold; color: #1F6B4A; background: #E8F5EE; border-radius: 10px; padding: 24px; }
+QProgressBar { border: 1px solid #B9C4CB; border-radius: 6px; text-align: center; min-height: 24px; background: #FFFFFF; }
+QProgressBar::chunk { background: #8FCFAE; border-radius: 5px; }
+#btnGuia, #btnModoA, #btnModoB, #btnModoC { font-size: 14pt; text-align: left; padding: 18px 24px; }
+#btnGuia { background: #E8F5EE; border-color: #2E7D5B; color: #1F6B4A; }
+#lblPasos { font-size: 11pt; }</string>
+  </property>
+  <widget class="QWidget" name="centralwidget">
+   <layout class="QVBoxLayout" name="l">
+    <item>
+     <widget class="QLabel" name="lblAyuda">
+      <property name="text">
+       <string>Las columnas con ★ son las que utiliza el modelo.</string>
+      </property>
+     </widget>
+    </item>
+    <item>
+     <widget class="QTableWidget" name="tblCaracteristicas">
+      <property name="editTriggers">
+       <set>QAbstractItemView::NoEditTriggers</set>
+      </property>
+      <property name="alternatingRowColors">
+       <bool>true</bool>
+      </property>
+      <property name="selectionBehavior">
+       <enum>QAbstractItemView::SelectRows</enum>
+      </property>
+     </widget>
+    </item>
+   </layout>
+  </widget>
+  <widget class="QStatusBar" name="statusbar"/>
+ </widget>
+ <resources/>
+ <connections/>
+</ui>
