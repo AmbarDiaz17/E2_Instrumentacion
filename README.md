@@ -1,6 +1,6 @@
 # Reconocimiento de actividades de la vida diaria con sensor inercial
 
-Interfaz gráfica (PyQt6 + Qt Designer) que adquiere y clasifica tres actividades (**caminar**, **brincar** y **subir escaleras**) con un sensor **WitMotion WT9011DCL** colocado en la cintura.
+Interfaz gráfica (PyQt6 + Qt Designer) que adquiere y clasifica tres actividades (**caminar**, **brincar** y **subir escaleras**) con un sensor **WitMotion WT9011DCL** colocado en la región lumbar.
 
 | Modo | Función |
 |---|---|
@@ -58,7 +58,7 @@ En macOS/Linux puede que el comando sea `python3`.
 ### 2. Descargar el proyecto
 ```bash
 git clone https://github.com/<AmbarDiaz17>/<E2_Instrumentacion>.git
-cd <E3_Instrumentacion>
+cd <E2_Instrumentacion>
 ```
 Todos los comandos siguientes se ejecutan desde esta carpeta.
 
@@ -185,7 +185,6 @@ Puedes realizar cualquier modificación que te sea conveniente como: los colores
 |---|---|
 | `No module named ...` | Activa el entorno virtual y ejecuta `pip install -r requirements.txt` desde la carpeta del proyecto. |
 | No aparece el sensor | Enciéndelo, acércalo, cierra otras apps y vuelve a buscar. |
-| Frecuencia con ⚠ | Desconecta y vuelve a conectar. La app envía el comando de 50 Hz al conectar. |
 | «Señal demasiado corta» | Graba al menos 3 s. |
 | Predicciones poco fiables | Revisa colocación y orientación del sensor, y que los datos sean a 50 Hz. |
 | «No se pudo cargar el modelo»* | Copia el modelo como `models/har_pipeline.joblib` y ejecuta `python -m src.revisar_modelo`. |
