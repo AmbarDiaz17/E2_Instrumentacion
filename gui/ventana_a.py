@@ -1,4 +1,4 @@
-
+"""Resultados del pipeline: Modo A (archivo) y grabaciones del Modo B."""
 from pathlib import Path
 
 import numpy as np
@@ -10,31 +10,19 @@ from src.inference import calcular_metricas, procesar_senal
 from src.processing import FEATURE_NAMES, cargar_archivo
 
 
-class VentanaA(VentanaModo):
-    def __init__(self, menu):
-        super().__init__("modo_a", menu)
+class VentanaResultados(VentanaModo):
+    """Ejecuta el pipeline y muestra los resultados (base de los modos A y B)."""
+
+    def __init__(self, nombre, menu):
+        super().__init__(nombre, menu)
         self.resultados = None
         self.ventana_caract = None
         self.ventana_metricas = None
         self.curvas = crear_graficas(self)
-        self.btnAbrirArchivo.clicked.connect(self.abrir_archivo)
         self.btnCaracteristicas.clicked.connect(self.ver_caracteristicas)
-        self.btnMetricas.clicked.connect(self.ver_metricas)
-
-    def abrir_archivo(self):
-        ruta, _ = QFileDialog.getOpenFileName(
-            self, "Abrir datos crudos", str(DATA_TEST_DIR), "Datos (*.csv *.mat)")
-        if not ruta:
-            return
-        try:
-            df = cargar_archivo(ruta)
-        except Exception as exc:
-            self.error("Archivo no válido", exc)
-            return
-        self.analizar(df, Path(ruta).name)
 
     def analizar(self, df, origen: str):
-        """ Guarda los resultados en results/ automáticamente."""
+        """Pipeline completo. Guarda los resultados en results/ automáticamente."""
         self._limpiar()
         self.lblArchivo.setText(f"{origen}  ·  {len(df)} muestras  ·  {len(df) / FS:.1f} s")
         graficar(self.curvas, np.arange(len(df)) / FS, df[SENSOR_COLS].to_numpy(float))
@@ -58,15 +46,8 @@ class VentanaA(VentanaModo):
         llenar_tabla(self.tblPredicciones,
                      ["Ventana", "Inicio (s)", "Fin (s)", "Real", "Predicha", "Confianza"], filas)
 
-        m = calcular_metricas(res)
-        if m:
-            self.lblMetricas.setText(
-                f"Exactitud: {m['exactitud']:.2%}   |   Precisión: {m['precision']:.3f}"
-                f"   |   Sensibilidad: {m['recall']:.3f}   |   F1 macro: {m['f1']:.3f}")
-        else:
-            self.lblMetricas.setText("Sin etiquetas reales no es posible calcular métricas.")
         self.btnCaracteristicas.setEnabled(True)
-        self.btnMetricas.setEnabled(m is not None)
+        self.mostrar_metricas(res)
 
         try:
             RESULTS_DIR.mkdir(parents=True, exist_ok=True)
@@ -76,14 +57,15 @@ class VentanaA(VentanaModo):
         except OSError as exc:
             self.error("No se pudieron guardar los resultados", exc)
 
+    def mostrar_metricas(self, res):
+        """Solo el Modo A muestra métricas: las grabaciones no tienen etiquetas."""
+
     def _limpiar(self):
         self.resultados = None
         self._cerrar_secundarias()
         self.tblPredicciones.setRowCount(0)
         self.lblResumen.setText("Sin resultados todavía.")
-        self.lblMetricas.setText("")
         self.btnCaracteristicas.setEnabled(False)
-        self.btnMetricas.setEnabled(False)
 
     def ver_caracteristicas(self):
         usadas = list(self.menu.modelo["selected_features"])
@@ -95,6 +77,48 @@ class VentanaA(VentanaModo):
         llenar_tabla(self.ventana_caract.tblCaracteristicas, encabezados,
                      list(datos.itertuples(index=False, name=None)))
         self.ventana_caract.show()
+
+    def _cerrar_secundarias(self):
+        for v in (self.ventana_caract, self.ventana_metricas):
+            if v:
+                v.close()
+
+    def al_salir(self):
+        self._cerrar_secundarias()
+
+
+class VentanaA(VentanaResultados):
+    def __init__(self, menu):
+        super().__init__("modo_a", menu)
+        self.btnAbrirArchivo.clicked.connect(self.abrir_archivo)
+        self.btnMetricas.clicked.connect(self.ver_metricas)
+
+    def abrir_archivo(self):
+        ruta, _ = QFileDialog.getOpenFileName(
+            self, "Abrir datos crudos", str(DATA_TEST_DIR), "Datos (*.csv *.mat)")
+        if not ruta:
+            return
+        try:
+            df = cargar_archivo(ruta)
+        except Exception as exc:
+            self.error("Archivo no válido", exc)
+            return
+        self.analizar(df, Path(ruta).name)
+
+    def mostrar_metricas(self, res):
+        m = calcular_metricas(res)
+        if m:
+            self.lblMetricas.setText(
+                f"Exactitud: {m['exactitud']:.2%}   |   Precisión macro: {m['precision']:.3f}"
+                f"   |   Sensibilidad macro: {m['recall']:.3f}   |   F1 macro: {m['f1']:.3f}")
+        else:
+            self.lblMetricas.setText("Sin etiquetas reales: no se calculan métricas.")
+        self.btnMetricas.setEnabled(m is not None)
+
+    def _limpiar(self):
+        super()._limpiar()
+        self.lblMetricas.setText("")
+        self.btnMetricas.setEnabled(False)
 
     def ver_metricas(self):
         m = calcular_metricas(self.resultados)
@@ -110,10 +134,9 @@ class VentanaA(VentanaModo):
                      [(c, *fila) for c, fila in zip(CLASES, m["confusion"])])
         v.show()
 
-    def _cerrar_secundarias(self):
-        for v in (self.ventana_caract, self.ventana_metricas):
-            if v:
-                v.close()
 
-    def al_salir(self):
-        self._cerrar_secundarias()
+class VentanaResultadosB(VentanaResultados):
+    """Resultados de una grabación, con el título del Modo B."""
+
+    def __init__(self, menu):
+        super().__init__("modo_b_resultados", menu)

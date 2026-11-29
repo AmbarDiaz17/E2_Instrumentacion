@@ -1,0 +1,187 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ui version="4.0">
+ <class>modo_b_resultados</class>
+ <widget class="QMainWindow" name="modo_b_resultados">
+  <property name="geometry">
+   <rect>
+    <x>0</x>
+    <y>0</y>
+    <width>1150</width>
+    <height>760</height>
+   </rect>
+  </property>
+  <property name="windowTitle">
+   <string>Modo B · Resultados</string>
+  </property>
+  <property name="styleSheet">
+   <string>QMainWindow, QWidget { background: #F5F7F8; color: #1B1F23; font-size: 10pt; }
+QLabel, QCheckBox { background: transparent; }
+#lblTitulo { font-size: 17pt; font-weight: bold; color: #111111; }
+#lblSubtitulo { color: #55636E; }
+#lblModelo, #lblEstadoSensor, #lblFrecuencia { font-weight: bold; }
+QGroupBox { background: #FFFFFF; border: 1px solid #D5DDE2; border-radius: 8px; margin-top: 14px; padding: 8px; font-weight: bold; }
+QGroupBox::title { subcontrol-origin: margin; left: 10px; padding: 0 4px; }
+QGroupBox QWidget { background: #FFFFFF; }
+QPushButton { background: #FFFFFF; border: 1px solid #1565A8; color: #1565A8; border-radius: 6px; padding: 6px 14px; font-weight: bold; }
+QPushButton:hover { background: #E3F0FA; }
+QPushButton:disabled { background: #ECEFF1; border-color: #CFD6DB; color: #8A959D; }
+#btnProcesar, #btnConectar, #btnProcesarB { background: #1565A8; color: #FFFFFF; }
+#btnIniciarB, #btnIniciarC { background: #2E7D5B; border-color: #2E7D5B; color: #FFFFFF; }
+#btnDetenerB, #btnDetenerC { background: #1B1F23; border-color: #1B1F23; color: #FFFFFF; }
+#btnProcesar:disabled, #btnConectar:disabled, #btnProcesarB:disabled, #btnIniciarB:disabled, #btnIniciarC:disabled, #btnDetenerB:disabled, #btnDetenerC:disabled { background: #ECEFF1; border-color: #CFD6DB; color: #8A959D; }
+QTableWidget { background: #FFFFFF; alternate-background-color: #F0F5F8; gridline-color: #DDE3E7; selection-background-color: #CFE5F5; selection-color: #111111; }
+QHeaderView::section { background: #E3F0FA; border: none; border-right: 1px solid #D5DDE2; padding: 5px; font-weight: bold; }
+#lblClaseActual { font-size: 26pt; font-weight: bold; color: #1F6B4A; background: #E8F5EE; border-radius: 10px; padding: 24px; }
+QProgressBar { border: 1px solid #B9C4CB; border-radius: 6px; text-align: center; min-height: 24px; background: #FFFFFF; }
+QProgressBar::chunk { background: #8FCFAE; border-radius: 5px; }
+#btn15, #btn30, #btn45 { background: #2E7D5B; border-color: #2E7D5B; color: #FFFFFF; min-width: 60px; }
+#btn15:disabled, #btn30:disabled, #btn45:disabled { background: #ECEFF1; border-color: #CFD6DB; color: #8A959D; }
+#btnGuia, #btnModoA, #btnModoB, #btnModoC { font-size: 14pt; text-align: left; padding: 18px 24px; }
+#btnGuia { background: #E8F5EE; border-color: #2E7D5B; color: #1F6B4A; }
+#lblPasos { font-size: 11pt; }</string>
+  </property>
+  <widget class="QWidget" name="centralwidget">
+   <layout class="QVBoxLayout" name="l" stretch="0,0,0,2,2,3,0">
+    <item>
+     <layout class="QHBoxLayout" name="barra">
+      <item>
+       <widget class="QPushButton" name="btnVolver">
+        <property name="text">
+         <string>← Menú</string>
+        </property>
+       </widget>
+      </item>
+      <item>
+       <widget class="QLabel" name="lblTitulo">
+        <property name="text">
+         <string>Modo B · Grabar y analizar</string>
+        </property>
+       </widget>
+      </item>
+      <item>
+       <spacer name="spBarra">
+        <property name="orientation">
+         <enum>Qt::Horizontal</enum>
+        </property>
+        <property name="sizeHint" stdset="0">
+         <size>
+          <width>20</width>
+          <height>10</height>
+         </size>
+        </property>
+       </spacer>
+      </item>
+     </layout>
+    </item>
+    <item>
+     <widget class="QLabel" name="lblArchivo">
+      <property name="text">
+       <string>Sin grabación.</string>
+      </property>
+     </widget>
+    </item>
+    <item>
+     <widget class="QLabel" name="lblResumen">
+      <property name="text">
+       <string>Sin resultados todavía.</string>
+      </property>
+      <property name="wordWrap">
+       <bool>true</bool>
+      </property>
+     </widget>
+    </item>
+    <item>
+     <widget class="QWidget" name="plotAcc">
+      <property name="minimumSize">
+       <size>
+        <width>0</width>
+        <height>150</height>
+       </size>
+      </property>
+      <layout class="QVBoxLayout" name="layout_plotAcc">
+       <property name="leftMargin">
+        <number>0</number>
+       </property>
+       <property name="topMargin">
+        <number>0</number>
+       </property>
+       <property name="rightMargin">
+        <number>0</number>
+       </property>
+       <property name="bottomMargin">
+        <number>0</number>
+       </property>
+      </layout>
+     </widget>
+    </item>
+    <item>
+     <widget class="QWidget" name="plotGyro">
+      <property name="minimumSize">
+       <size>
+        <width>0</width>
+        <height>150</height>
+       </size>
+      </property>
+      <layout class="QVBoxLayout" name="layout_plotGyro">
+       <property name="leftMargin">
+        <number>0</number>
+       </property>
+       <property name="topMargin">
+        <number>0</number>
+       </property>
+       <property name="rightMargin">
+        <number>0</number>
+       </property>
+       <property name="bottomMargin">
+        <number>0</number>
+       </property>
+      </layout>
+     </widget>
+    </item>
+    <item>
+     <widget class="QTableWidget" name="tblPredicciones">
+      <property name="editTriggers">
+       <set>QAbstractItemView::NoEditTriggers</set>
+      </property>
+      <property name="alternatingRowColors">
+       <bool>true</bool>
+      </property>
+      <property name="selectionBehavior">
+       <enum>QAbstractItemView::SelectRows</enum>
+      </property>
+     </widget>
+    </item>
+    <item>
+     <layout class="QHBoxLayout" name="lBotones">
+      <item>
+       <spacer name="spB">
+        <property name="orientation">
+         <enum>Qt::Horizontal</enum>
+        </property>
+        <property name="sizeHint" stdset="0">
+         <size>
+          <width>20</width>
+          <height>10</height>
+         </size>
+        </property>
+       </spacer>
+      </item>
+      <item>
+       <widget class="QPushButton" name="btnCaracteristicas">
+        <property name="text">
+         <string>Ver características</string>
+        </property>
+        <property name="enabled">
+         <bool>false</bool>
+        </property>
+       </widget>
+      </item>
+     </layout>
+    </item>
+   </layout>
+  </widget>
+  <widget class="QStatusBar" name="statusbar"/>
+ </widget>
+ <resources/>
+ <connections/>
+</ui>

@@ -10,7 +10,6 @@ SEGUNDOS_VISIBLES = 15
 
 
 def elegir_sensor(dispositivos: list) -> str | None:
-    """Prefiere la dirección configurada; si no está, el primer dispositivo «WT…»."""
     for _, direccion in dispositivos:
         if direccion.upper() == DEFAULT_SENSOR_ADDRESS.upper():
             return direccion

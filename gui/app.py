@@ -1,20 +1,23 @@
-"""Menú principal. El diseño de cada ventana está en su archivo .ui."""
+"""Inicio y menú principal. El diseño de cada ventana está en su archivo .ui."""
 import sys
 
 from PyQt6.QtWidgets import QApplication
 
 from gui.comun import Ventana, VentanaModo
+from gui.fondo import poner_fondo
 from gui.sensor import Sensor
-from gui.ventana_a import VentanaA
+from gui.ventana_a import VentanaA, VentanaResultadosB
 from gui.ventanas_sensor import VentanaB, VentanaC
 from src.inference import cargar_modelo
 
 VENTANAS = {"guia": lambda menu: VentanaModo("guia", menu),
-            "a": VentanaA, "b": VentanaB, "c": VentanaC}
+            "a": VentanaA, "b": VentanaB, "resultados_b": VentanaResultadosB, "c": VentanaC}
+
 
 class Menu(Ventana):
     def __init__(self):
         super().__init__("menu")
+        poner_fondo(self, "fondo_menu.png")
         self.sensor = Sensor()
         self.abiertas = {}
         self.modelo = None
@@ -24,7 +27,6 @@ class Menu(Ventana):
         self._cargar_modelo()
 
     def _cargar_modelo(self):
-        """Siempre se usa models/har_pipeline.joblib; el usuario no elige."""
         try:
             self.modelo = cargar_modelo()
         except Exception as exc:
@@ -47,10 +49,29 @@ class Menu(Ventana):
         event.accept()
         QApplication.quit()
 
+
+class Inicio(Ventana):
+
+    def __init__(self, menu: Menu):
+        super().__init__("inicio")
+        self.menu = menu
+        poner_fondo(self, "fondo_inicio.png")
+        self.btnComenzar.clicked.connect(self.comenzar)
+
+    def comenzar(self):
+        self.menu.show()
+        self.hide()
+
+    def closeEvent(self, event):
+        self.menu.close()  # cerrar la bienvenida termina la aplicación
+        event.accept()
+
+
 def main():
     app = QApplication(sys.argv)
     app.setStyle("Fusion")
     app.setQuitOnLastWindowClosed(False)
     menu = Menu()
-    menu.show()
+    inicio = Inicio(menu)
+    inicio.show()
     sys.exit(app.exec())

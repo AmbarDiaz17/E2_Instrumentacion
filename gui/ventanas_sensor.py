@@ -131,9 +131,8 @@ class VentanaB(VentanaSensor):
         self.btnProcesar.setEnabled(bool(self.bloque) and not self.activo)
 
     def procesar(self):
-        """Abre la ventana de resultados con el mismo pipeline del Modo A."""
         df = pd.DataFrame(np.array(self.bloque)[:, 1:], columns=SENSOR_COLS)
-        ventana = self.menu.ventana("a")
+        ventana = self.menu.ventana("resultados_b")
         self.hide()
         ventana.show()
         ventana.analizar(df, f"grabacion_{datetime.now():%Y%m%d_%H%M%S}")
